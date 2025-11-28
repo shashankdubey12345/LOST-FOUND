@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Browse Items — College Lost & Found</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles_dark.css">
+</head>
+<body class="bg-gray-900 text-slate-200 min-h-screen font-inter">
+  <header class="max-w-6xl mx-auto p-6 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-700 to-pink-500 flex items-center justify-center shadow-2xl"></div>
+      <div><h1 class="text-2xl font-bold text-white">College Lost & Found</h1></div>
+    </div>
+    <nav id="nav-auth" class="flex items-center gap-3"></nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6">
+    <section class="bg-gray-800 rounded-2xl p-6 shadow-lg">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold text-white">Browse / Search Items</h2>
+        <div class="flex items-center gap-2">
+          <input id="search-query" class="px-4 py-2 rounded-lg border border-gray-700 bg-gray-900 text-slate-200" placeholder="Search by name, id, location or description">
+          <select id="filter-status" class="px-3 py-2 border rounded-md bg-gray-900 border-gray-700 text-slate-200">
+            <option value="all">All</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+            <option value="claimed">Claimed</option>
+          </select>
+          <button onclick="renderItemsTable()" class="px-4 py-2 rounded-md bg-indigo-600 text-white">Search</button>
+        </div>
+      </div>
+      <div id="browse-content"></div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="script_auth.js"></script>
+</body>
+</html>

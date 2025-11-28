@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Report Lost — College Lost & Found</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles_dark.css">
+</head>
+<body class="bg-gray-900 text-slate-200 min-h-screen font-inter">
+  <header class="max-w-6xl mx-auto p-6 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-700 to-pink-500 flex items-center justify-center shadow-2xl"></div>
+      <div><h1 class="text-2xl font-bold text-white">College Lost & Found</h1></div>
+    </div>
+    <nav id="nav-auth" class="flex items-center gap-3"></nav>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-6">
+    <section class="bg-gray-800 rounded-2xl p-6 shadow-lg">
+      <h2 class="text-xl font-semibold text-white mb-4">Report Lost Item</h2>
+      <form id="report-lost-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input id="lost-item-id" placeholder="Item ID (unique)" class="px-4 py-3 border rounded-lg" required>
+        <input id="lost-item-name" placeholder="Item Name (e.g., Phone)" class="px-4 py-3 border rounded-lg" required>
+        <input id="lost-item-owner" placeholder="Owner Name" class="px-4 py-3 border rounded-lg">
+        <input id="lost-contact" placeholder="Contact (owner)" class="px-4 py-3 border rounded-lg">
+        <input id="lost-location" placeholder="Last seen location" class="px-4 py-3 border rounded-lg">
+        <input id="lost-date" type="date" class="px-4 py-3 border rounded-lg">
+        <input id="lost-image" type="file" accept="image/*" class="md:col-span-2">
+        <textarea id="lost-description" placeholder="Description / features" class="md:col-span-2 px-4 py-3 border rounded-lg"></textarea>
+        <div class="md:col-span-2 flex gap-3">
+          <button type="submit" class="ml-auto px-6 py-3 rounded-lg bg-yellow-500 text-slate-900 shadow">Report Lost</button>
+          <a href="index.html" class="px-6 py-3 rounded-lg border flex items-center">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="script_auth.js"></script>
+</body>
+</html>

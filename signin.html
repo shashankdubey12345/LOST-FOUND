@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Sign In — College Lost & Found</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles_dark.css">
+</head>
+<body class="bg-gray-900 text-slate-200 min-h-screen font-inter">
+  <main class="min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-md bg-gray-800 rounded-2xl p-8 shadow-lg border border-gray-700">
+      <h1 class="text-2xl font-bold mb-2 text-white">Sign in</h1>
+      <p class="text-sm text-slate-400 mb-6">Sign in to report, claim and manage items.</p>
+      <form id="signin-form" class="space-y-4">
+        <div>
+          <label class="text-sm text-slate-300">Username</label>
+          <input id="signin-username" class="w-full mt-1 px-4 py-2 rounded-lg bg-gray-900 border border-gray-700 text-slate-200" required>
+        </div>
+        <div>
+          <label class="text-sm text-slate-300">Password</label>
+          <input id="signin-password" type="password" class="w-full mt-1 px-4 py-2 rounded-lg bg-gray-900 border border-gray-700 text-slate-200" required>
+        </div>
+        <div class="flex items-center justify-between">
+          <button type="submit" class="px-6 py-2 rounded-lg bg-indigo-600 text-white">Sign In</button>
+          <a href="index.html" class="text-sm text-slate-400 hover:text-white">Back</a>
+        </div>
+      </form>
+      <p class="text-sm text-slate-400 mt-4">Don't have an account? <a href="signup.html" class="text-indigo-400 hover:text-indigo-300">Register</a></p>
+    </div>
+  </main>
+  <div id="toast"></div>
+  <script src="script_auth.js"></script>
+</body>
+</html>

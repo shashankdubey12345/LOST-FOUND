@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>College Lost & Found — Dark</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles_dark.css">
+</head>
+<body class="bg-gray-900 text-slate-200 min-h-screen font-inter">
+
+  <header class="max-w-6xl mx-auto p-6 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-700 to-pink-500 flex items-center justify-center shadow-2xl">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7v10a2 2 0 0 0 2 2h14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7V5a4 4 0 1 1 8 0v2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1 class="text-2xl font-bold text-white">College Lost & Found</h1>
+        <p class="text-sm text-slate-400">Dark mode • Faster matching • Secure records</p>
+      </div>
+    </div>
+    <nav id="nav-auth" class="flex items-center gap-3"></nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6">
+    <section id="hero" class="bg-gradient-to-br from-gray-800/60 to-gray-900/60 rounded-2xl p-8 shadow-lg grid grid-cols-1 md:grid-cols-2 gap-6 items-center border border-gray-800">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white leading-tight">Lost something? Someone found it?</h2>
+        <p class="mt-3 text-slate-300">Report items quickly, record found objects, and match them using powerful filters — now in dark mode.</p>
+
+        <div class="mt-6 flex gap-3">
+          <a href="report-lost.html" class="px-6 py-3 rounded-lg bg-gradient-to-r from-yellow-500 to-yellow-600 text-slate-900 font-semibold shadow hover:scale-105 transition inline-block">Report Lost</a>
+          <a href="report-found.html" class="px-6 py-3 rounded-lg bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold shadow hover:scale-105 transition inline-block">Report Found</a>
+        </div>
+
+        <div class="mt-6 text-sm text-slate-400">Tip: Use a descriptive item ID (place+date) so claims are faster.</div>
+      </div>
+      <div class="flex justify-center">
+        <div class="w-full max-w-md p-6 rounded-xl bg-gray-800 border border-gray-700 shadow-lg">
+          <h3 class="text-lg font-semibold text-white">Quick search</h3>
+          <div class="mt-3 flex gap-2">
+            <input id="search-query" class="flex-1 px-4 py-2 rounded-lg bg-gray-900 border border-gray-700 text-slate-200" placeholder="Search by name, id, location or description">
+            <a href="browse.html" class="px-4 py-2 rounded-lg bg-indigo-600 text-white inline-block">Search</a>
+          </div>
+          <div class="mt-4 text-sm text-slate-400">Filter: <select id="filter-status" class="ml-2 px-2 py-1 bg-gray-900 border border-gray-700 rounded-md text-slate-200"><option value="all">All</option><option value="lost">Lost</option><option value="found">Found</option><option value="claimed">Claimed</option></select></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mt-8">
+      <section class="bg-gray-800/60 rounded-2xl p-6 shadow-lg border border-gray-800">
+        <h3 class="text-lg font-semibold text-white mb-4">Recent Items</h3>
+        <div id="recent-items" class="text-sm text-slate-300">Open Browse to view all items.</div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Toast & modal (kept outside main for z-index) -->
+  <div id="toast"></div>
+  <div id="custom-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-content rounded-xl">
+      <h3 id="modal-title" class="text-lg font-semibold text-white"></h3>
+      <p id="modal-text" class="text-sm text-slate-300 mt-2"></p>
+      <div class="mt-4 flex justify-end gap-3">
+        <button id="modal-cancel-btn" class="px-4 py-2 rounded-md border border-gray-700 text-slate-200">Cancel</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-md bg-red-600 text-white">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script_auth.js"></script>
+</body>
+</html>
